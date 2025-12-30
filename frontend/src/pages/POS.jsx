@@ -5,6 +5,7 @@ import Cart from '../components/Cart';
 import { Search } from 'lucide-react';
 import useAuthStore from '../store/authStore';
 import { useNavigate } from 'react-router-dom';
+import imagea from "../../public/assets/escream1.jpeg"
 
 export default function POS() {
     const [products, setProducts] = useState([]);
@@ -91,6 +92,7 @@ export default function POS() {
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                         {filteredProducts.map((product) => (
                             <ProductCard key={product.id} product={product} />
+
                         ))}
                     </div>
                 </main>

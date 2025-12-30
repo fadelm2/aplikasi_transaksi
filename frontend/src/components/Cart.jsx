@@ -25,7 +25,7 @@ export default function Cart() {
                 customer_name: customerName || 'Guest',
                 cash_amount: parseFloat(cashAmount),
                 items: cart.map(item => ({
-                    ProductID: item.id,
+                    product_id: item.id,
                     Quantity: item.quantity
                 }))
             };
