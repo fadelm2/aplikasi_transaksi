@@ -4,7 +4,7 @@ import api from '../lib/axios';
 import { useState } from 'react';
 import Receipt from "./Receipt";
 
-export default function Cart() {
+export default function Cart({ onPrint }) {
     const {
         cart,
         removeFromCart,
@@ -158,9 +158,8 @@ export default function Cart() {
                         type="number"
                         value={cashAmount}
                         onChange={(e) => setCashAmount(e.target.value)}
-                        className={`w-28 border p-1 rounded text-right ${
-                            cash >= 100000 ? 'border-red-500 bg-red-50' : ''
-                        }`}
+                        className={`w-28 border p-1 rounded text-right ${cash >= 100000 ? 'border-red-500 bg-red-50' : ''
+                            }`}
                     />
                 </div>
 
@@ -189,7 +188,7 @@ export default function Cart() {
                     </div>
 
                     <button
-                        onClick={() => window.print()}
+                        onClick={() => onPrint && onPrint(lastTransaction)}
                         className="mt-2 px-3 py-1 bg-green-600 text-white rounded text-xs"
                     >
                         Print Receipt
@@ -197,10 +196,6 @@ export default function Cart() {
                 </div>
             )}
 
-            {/* STRUK */}
-            {lastTransaction && (
-                <Receipt transaction={lastTransaction} />
-            )}
         </div>
     );
 }

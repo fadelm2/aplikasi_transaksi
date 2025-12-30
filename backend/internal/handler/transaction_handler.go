@@ -41,3 +41,17 @@ func (h *TransactionHandler) GetTransactions(c *fiber.Ctx) error {
 	}
 	return c.JSON(transactions)
 }
+
+func (h *TransactionHandler) GetTransactionByID(c *fiber.Ctx) error {
+	id, err := c.ParamsInt("id")
+	if err != nil {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"error": "Invalid transaction ID"})
+	}
+
+	transaction, err := h.transUsecase.GetTransactionByID(uint(id))
+	if err != nil {
+		return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "Transaction not found"})
+	}
+
+	return c.JSON(transaction)
+}

@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import api from '../lib/axios';
 import ProductCard from '../components/ProductCard';
 import Cart from '../components/Cart';
-import { Search } from 'lucide-react';
-import useAuthStore from '../store/authStore';
 import { useNavigate } from 'react-router-dom';
-import imagea from "../../public/assets/escream1.jpeg"
+import { Search, Clock } from 'lucide-react';
+import TransactionHistoryModal from '../components/TransactionHistoryModal';
+import Receipt from '../components/Receipt';
+import useAuthStore from "../store/authStore.js";
 
 export default function POS() {
     const [products, setProducts] = useState([]);
@@ -14,6 +15,16 @@ export default function POS() {
     const [search, setSearch] = useState('');
     const logout = useAuthStore((state) => state.logout);
     const navigate = useNavigate();
+    const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+    const [transactionToPrint, setTransactionToPrint] = useState(null);
+
+    const handlePrint = (transaction) => {
+        setTransactionToPrint(transaction);
+        // Small delay to ensure state is updated before print
+        setTimeout(() => {
+            window.print();
+        }, 100);
+    };
 
     useEffect(() => {
         fetchProducts();
@@ -62,7 +73,14 @@ export default function POS() {
                                 className="pl-10 pr-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 w-64"
                             />
                         </div>
-                        <button onClick={() => { logout(); navigate('/login'); }} className="text-sm text-red-600 hover:text-red-800">
+                        <button
+                            onClick={() => setIsHistoryOpen(true)}
+                            className="flex items-center space-x-1 px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition text-sm font-medium border border-blue-200"
+                        >
+                            <Clock size={16} />
+                            <span>History</span>
+                        </button>
+                        <button onClick={() => { logout(); navigate('/login'); }} className="text-sm text-red-600 hover:text-red-800 font-medium">
                             Logout
                         </button>
                     </div>
@@ -100,8 +118,20 @@ export default function POS() {
 
             {/* Cart Sidebar */}
             <aside className="w-96 z-20">
-                <Cart />
+                <Cart onPrint={handlePrint} />
             </aside>
+
+            {/* Transaction History Modal */}
+            <TransactionHistoryModal
+                isOpen={isHistoryOpen}
+                onClose={() => setIsHistoryOpen(false)}
+                onPrint={handlePrint}
+            />
+
+            {/* Global Printable Receipt */}
+            {transactionToPrint && (
+                <Receipt transaction={transactionToPrint} />
+            )}
         </div>
     );
 }
