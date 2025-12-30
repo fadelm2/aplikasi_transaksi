@@ -68,8 +68,9 @@ func main() {
 	v1.Post("/products", handler.AdminOnly(), productHandler.CreateProduct)
 
 	// Transactions
-	v1.Post("/transactions", transHandler.CreateTransaction)                   // Cashier
-	v1.Get("/transactions", handler.AdminOnly(), transHandler.GetTransactions) // Admin Report
+	v1.Post("/transactions", transHandler.CreateTransaction)   // Cashier
+	v1.Get("/transactions", transHandler.GetTransactions)      // Admin & Cashier (Recent Transactions)
+	v1.Get("/transactions/:id", transHandler.GetTransactionByID) // Reprint
 
 	// Start server
 	log.Fatal(app.Listen(":3000"))

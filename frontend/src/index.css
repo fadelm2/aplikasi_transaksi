@@ -5,3 +5,19 @@
 body {
   background-color: #f3f4f6; /* gray-100 */
 }
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #receipt,
+  #receipt * {
+    visibility: visible;
+  }
+
+  #receipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+}

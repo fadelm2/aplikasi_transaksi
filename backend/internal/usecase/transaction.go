@@ -84,3 +84,7 @@ func (u *TransactionUsecase) CreateTransaction(input CreateTransactionInput) (*e
 func (u *TransactionUsecase) GetTransactions() ([]entity.Transaction, error) {
 	return u.transRepo.FindAll()
 }
+
+func (u *TransactionUsecase) GetTransactionByID(id uint) (*entity.Transaction, error) {
+	return u.transRepo.FindByID(id)
+}

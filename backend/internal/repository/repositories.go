@@ -86,8 +86,14 @@ func (r *TransactionRepository) Create(transaction *entity.Transaction) error {
 
 func (r *TransactionRepository) FindAll() ([]entity.Transaction, error) {
 	var transactions []entity.Transaction
-	err := r.db.Preload("Cashier").Preload("Items").Preload("Items.Product").Find(&transactions).Error
+	err := r.db.Preload("Cashier").Preload("Items").Preload("Items.Product").Order("payment_time desc").Find(&transactions).Error
 	return transactions, err
+}
+
+func (r *TransactionRepository) FindByID(id uint) (*entity.Transaction, error) {
+	var transaction entity.Transaction
+	err := r.db.Preload("Cashier").Preload("Items").Preload("Items.Product").First(&transaction, id).Error
+	return &transaction, err
 }
 
 // Add more filter methods as needed for reports
